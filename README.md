@@ -1,49 +1,27 @@
 # AI Resume Screener
 
-## What it does
+**Turn a pile of resumes into a ranked shortlist in minutes.**
 
-You give it a job description and a stack of resumes (PDF or Word files) — it reads every resume, compares it against the job's requirements, and hands you back a ranked shortlist.
+Give it a job description and a stack of resumes (PDF or Word). It reads every resume, checks it against the job's requirements, and hands back a leaderboard with the best matches at the top.
 
-For each candidate you get:
-- A **match score** out of 100
-- A **status**: Shortlisted, Flagged, or Rejected
-- Their **strengths** and **weaknesses** for this specific role
-- A **quote pulled directly from their resume** as proof for each requirement — it never guesses or assumes a skill just because of a job title. If the resume doesn't say it, it's marked as not met.
+## What you get for each candidate
 
-Results show up as a leaderboard, best match first, and can be downloaded as a CSV file for the rest of your team.
+- **A match score** out of 100
+- **A status:** Shortlisted, Flagged, or Rejected
+- **Strengths and weaknesses** for this specific role
+- **Proof from the resume itself.** For every requirement, it quotes the exact line from the resume that shows the skill. It never assumes a skill just from a job title. If the resume doesn't say it, it's marked as not met.
 
-You can screen up to 1,000 resumes in one go, and you choose which AI does the reading — Google Gemini, Anthropic Claude, or OpenAI ChatGPT.
+## Why it's useful
 
-## How to make it work
+- **Screen up to 1,000 resumes** in one go
+- **Pick your AI:** Google Gemini, Anthropic Claude, or OpenAI ChatGPT
+- **Export to a spreadsheet** to share the results with your team
+- **Fair and explainable.** Every decision is backed by evidence you can check.
 
-1. **Get a free API key** from whichever AI you want to use:
-   - Gemini (free): [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-   - Claude: [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys)
-   - ChatGPT: [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+## Who it's for
 
-2. **One-time setup** — open a terminal in this folder and run:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-
-3. **Start the app**:
-   ```bash
-   uvicorn server:app --port 8000
-   ```
-   Then open [http://localhost:8000](http://localhost:8000) in your browser.
-
-4. In the sidebar, **choose your AI provider** and **paste in your API key**.
-
-5. **Paste the job description** and **upload the resumes** (.pdf or .docx).
-
-6. Click **Run Screening** and wait for the leaderboard to fill in.
-
-7. Click **Export to CSV** to save the results.
+Recruiters, HR teams, startup founders, and anyone hiring who gets far more applications than they can read.
 
 ## Good to know
 
-- Your API key and job description are remembered in your own browser (never sent anywhere except to the AI provider you picked) so you don't have to retype them every time you open the app. Clearing your browser's site data for this page will reset them.
-- Resumes need to have real, selectable text. A scanned photo/image of a resume (PDF or Word) with no selectable text won't work.
-- If you're on a free-tier API key, lower "Max concurrent requests" in the sidebar's Advanced settings so you don't hit rate limits when screening a large batch.
+Resumes need to contain real, selectable text. A scanned photo of a resume won't work.
